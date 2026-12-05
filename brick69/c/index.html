@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BRICK69 · Challenge</title>
+<meta name="description" content="A friend challenged you in BRICK69. Open the link to see the challenge code and play.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#07090F">
+<link rel="canonical" href="https://cglstudio.com/brick69/c/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CGL Studio">
+<meta property="og:title" content="A BRICK69 challenge is waiting for you">
+<meta property="og:description" content="A friend challenged you in BRICK69. Open the link to see the code and play.">
+<meta property="og:image" content="https://cglstudio.com/img/brick69/feature.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Archivo"; src: url("../../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  :root {
+    --bg: #07090F; --surface: #111622; --surface-2: #171E2C;
+    --line: rgba(255,255,255,.08); --line-2: rgba(255,255,255,.15);
+    --ink: #F3F5FA; --muted: #A3ACBD; --dim: #6E778A;
+    --violet: #8B6CFF; --cyan: #22D3EE; --pink: #FF4D6D;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--ink); background-color: var(--bg);
+    background-image: radial-gradient(600px 420px at 0% 0%, rgba(139,108,255,.16), transparent 70%), radial-gradient(520px 380px at 100% 100%, rgba(34,211,238,.12), transparent 70%);
+    font: 16px/1.55 "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  main { width: 100%; max-width: 460px; }
+  .card { background: rgba(17,22,34,.92); border: 1px solid var(--line-2); border-radius: 22px; padding: 26px 22px 24px; box-shadow: 0 30px 80px -40px #000, 0 0 0 1px rgba(139,108,255,.08) inset; }
+  .head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .head img { width: 60px; height: 60px; border-radius: 15px; flex: none; box-shadow: 0 10px 26px -10px rgba(34,211,238,.55); }
+  .name { font-weight: 800; font-stretch: 115%; font-size: 22px; letter-spacing: .04em; line-height: 1.1; }
+  .by { color: var(--muted); font-size: 14px; }
+  h1 { font-size: clamp(24px, 6.4vw, 30px); line-height: 1.15; font-weight: 800; font-stretch: 105%; margin: 0 0 18px; }
+  .label { margin: 0 0 8px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .code-row { display: flex; align-items: stretch; gap: 10px; margin-bottom: 14px; }
+  .code {
+    flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center;
+    padding: 12px 10px; border-radius: 14px; background: #0A0F19; border: 1px solid rgba(34,211,238,.45);
+    box-shadow: 0 0 24px -6px rgba(34,211,238,.45) inset, 0 0 22px -10px rgba(34,211,238,.6);
+    font: 800 clamp(30px, 10vw, 42px)/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .2em; padding-left: calc(10px + .2em);
+    color: #E9FBFF; text-shadow: 0 0 14px rgba(34,211,238,.6);
+    user-select: all; -webkit-user-select: all;
+  }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 20px; border-radius: 999px; border: 0; font: inherit; font-weight: 700; font-stretch: 110%; font-size: 16px; line-height: 1; text-decoration: none; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; white-space: nowrap; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn:active { transform: translateY(1px); }
+  .btn-copy { flex: none; border-radius: 14px; padding: 0 16px; background: rgba(255,255,255,.07); color: var(--ink); border: 1px solid var(--line-2); font-size: 15px; }
+  .btn-copy.ok { color: #4BE08F; border-color: rgba(75,224,143,.5); }
+  .btn-open { width: 100%; margin-bottom: 14px; background: var(--cyan); color: #04212A; box-shadow: 0 12px 32px -12px rgba(34,211,238,.8); }
+  .steps, .sub { margin: 0 0 18px; color: var(--muted); }
+  .stores { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stores .btn { flex: 1 1 160px; }
+  .btn-store { background: var(--ink); color: #0B0D12; }
+  .btn-store.alt { background: transparent; color: var(--ink); border: 1px solid var(--line-2); }
+  footer { margin-top: 18px; text-align: center; font-size: 14px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="head">
+      <img src="../../img/brick69/icon.webp" width="60" height="60" alt="">
+      <div><div class="name">BRICK69</div><div class="by">CGL Studio</div></div>
+    </div>
+    <h1 id="title">Challenge your friends in BRICK69</h1>
+    <div id="challenge" hidden>
+      <p class="label" id="code-label">Challenge code</p>
+      <div class="code-row">
+        <div class="code" id="code" dir="ltr"></div>
+        <button class="btn btn-copy" id="copy" type="button">Copy</button>
+      </div>
+      <a class="btn btn-open" id="open" href="#" hidden>Open in game</a>
+      <p class="steps" id="steps">Install the game, tap the challenge icon in the main menu and enter this code.</p>
+    </div>
+    <p class="sub" id="sub">Get BRICK69 on the App Store or Google Play.</p>
+    <div class="stores" id="stores">
+      <a class="btn btn-store" id="appstore" href="https://apps.apple.com/app/id6832271930">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+        App Store
+      </a>
+      <a class="btn btn-store" id="play" href="https://play.google.com/store/apps/details?id=com.cglstudio.brick69">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.6v16.8c0 .8.9 1.3 1.6.9l14.1-8.4c.7-.4.7-1.4 0-1.8L6.6 2.7C5.9 2.3 5 2.8 5 3.6z"/></svg>
+        Google Play
+      </a>
+    </div>
+  </div>
+  <footer><a href="https://cglstudio.com/">CGL Studio</a></footer>
+</main>
+<script>
+(function () {
+  // Texts in the game's 12 languages. The page reads ?k=CODE and never writes it as HTML.
+  var T = {
+    tr: { doc: 'Meydan okuma', h: 'Bir arkadaşın sana meydan okuyor', h0: "BRICK69'da arkadaşlarına meydan oku", label: 'Meydan okuma kodu', copy: 'Kopyala', copied: 'Kopyalandı', open: 'Oyunda aç', steps: 'Oyunu yükle, ana menüdeki meydan okuma simgesine dokun, bu kodu yaz.', sub: "BRICK69'u App Store'dan ya da Google Play'den indir." },
+    en: { doc: 'Challenge', h: 'A friend is challenging you', h0: 'Challenge your friends in BRICK69', label: 'Challenge code', copy: 'Copy', copied: 'Copied', open: 'Open in game', steps: 'Install the game, tap the challenge icon in the main menu and enter this code.', sub: 'Get BRICK69 on the App Store or Google Play.' },
+    de: { doc: 'Herausforderung', h: 'Ein Freund fordert dich heraus', h0: 'Fordere deine Freunde in BRICK69 heraus', label: 'Code der Herausforderung', copy: 'Kopieren', copied: 'Kopiert', open: 'Im Spiel öffnen', steps: 'Installiere das Spiel, tippe im Hauptmenü auf das Herausforderungs-Symbol und gib diesen Code ein.', sub: 'Hol dir BRICK69 im App Store oder bei Google Play.' },
+    es: { doc: 'Desafío', h: 'Un amigo te desafía', h0: 'Desafía a tus amigos en BRICK69', label: 'Código del desafío', copy: 'Copiar', copied: 'Copiado', open: 'Abrir en el juego', steps: 'Instala el juego, toca el icono de desafíos en el menú principal y escribe este código.', sub: 'Descarga BRICK69 en App Store o Google Play.' },
+    fr: { doc: 'Défi', h: 'Un ami te défie', h0: 'Défie tes amis dans BRICK69', label: 'Code du défi', copy: 'Copier', copied: 'Copié', open: 'Ouvrir dans le jeu', steps: "Installe le jeu, touche l'icône des défis dans le menu principal et saisis ce code.", sub: "Télécharge BRICK69 sur l'App Store ou Google Play." },
+    it: { doc: 'Sfida', h: 'Un amico ti sfida', h0: 'Sfida i tuoi amici su BRICK69', label: 'Codice della sfida', copy: 'Copia', copied: 'Copiato', open: 'Apri nel gioco', steps: "Installa il gioco, tocca l'icona delle sfide nel menu principale e inserisci questo codice.", sub: "Scarica BRICK69 dall'App Store o da Google Play." },
+    pt: { doc: 'Desafio', h: 'Um amigo desafia você', h0: 'Desafie seus amigos no BRICK69', label: 'Código do desafio', copy: 'Copiar', copied: 'Copiado', open: 'Abrir no jogo', steps: 'Instale o jogo, toque no ícone de desafios no menu principal e digite este código.', sub: 'Baixe o BRICK69 na App Store ou no Google Play.' },
+    ru: { doc: 'Вызов', h: 'Друг бросает тебе вызов', h0: 'Бросай вызов друзьям в BRICK69', label: 'Код вызова', copy: 'Копировать', copied: 'Скопировано', open: 'Открыть в игре', steps: 'Установи игру, нажми значок вызовов в главном меню и введи этот код.', sub: 'Скачай BRICK69 в App Store или Google Play.' },
+    ja: { doc: 'チャレンジ', h: '友だちからの挑戦が届きました', h0: 'BRICK69で友だちに挑戦しよう', label: 'チャレンジコード', copy: 'コピー', copied: 'コピーしました', open: 'ゲームで開く', steps: 'ゲームをインストールし、メインメニューのチャレンジアイコンをタップして、このコードを入力してください。', sub: 'BRICK69はApp StoreとGoogle Playで配信中です。' },
+    ko: { doc: '도전', h: '친구의 도전이 도착했어요', h0: 'BRICK69에서 친구에게 도전하세요', label: '도전 코드', copy: '복사', copied: '복사했어요', open: '게임에서 열기', steps: '게임을 설치하고 메인 메뉴의 도전 아이콘을 누른 뒤 이 코드를 입력하세요.', sub: 'App Store 또는 Google Play에서 BRICK69를 받으세요.' },
+    zh: { doc: '挑战', h: '好友向你发起挑战', h0: '在 BRICK69 中向好友发起挑战', label: '挑战代码', copy: '复制', copied: '已复制', open: '在游戏中打开', steps: '安装游戏，点击主菜单中的挑战图标，然后输入此代码。', sub: '在 App Store 或 Google Play 下载 BRICK69。' },
+    ar: { doc: 'تحدٍّ', h: 'صديقك يتحدّاك', h0: 'تحدَّ أصدقاءك في BRICK69', label: 'رمز التحدي', copy: 'نسخ', copied: 'تم النسخ', open: 'افتح في اللعبة', steps: 'ثبّت اللعبة، واضغط على أيقونة التحدي في القائمة الرئيسية، ثم أدخل هذا الرمز.', sub: 'حمّل BRICK69 من App Store أو Google Play.' }
+  };
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.cglstudio.brick69';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var lang = 'en';
+  var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  for (var i = 0; i < wanted.length; i++) {
+    var c = String(wanted[i] || '').slice(0, 2).toLowerCase();
+    if (T[c]) { lang = c; break; }
+  }
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  var params = new URLSearchParams(location.search);
+  var raw = (params.get('k') || '').trim().toUpperCase();
+  var code = /^[A-HJ-NP-Z2-9]{6}$/.test(raw) ? raw : '';
+
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  document.title = 'BRICK69 · ' + t.doc;
+  $('sub').textContent = t.sub;
+  if (android) $('stores').insertBefore($('play'), $('appstore'));
+  if (android) $('appstore').className += ' alt'; else if (ios) $('play').className += ' alt';
+
+  if (!code) { $('title').textContent = t.h0; return; }
+
+  $('title').textContent = t.h;
+  $('code-label').textContent = t.label;
+  $('code').textContent = code;
+  $('steps').textContent = t.steps;
+  $('copy').textContent = t.copy;
+  $('challenge').hidden = false;
+  $('sub').hidden = true;
+
+  // Android: intent link; when the game is missing the browser goes to fallback (Play Store for the button,
+  // this page with n=1 for the automatic try). iPhone: brick69:// only on tap, because Safari shows an
+  // "address is invalid" alert when the game is not installed.
+  function intent(fallback) {
+    return 'intent://c/' + code + '#Intent;scheme=brick69;package=com.cglstudio.brick69;S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+  }
+  var open = $('open');
+  if (android || ios) {
+    open.textContent = t.open;
+    open.href = android ? intent(PLAY) : 'brick69://c/' + code;
+    open.hidden = false;
+  }
+  if (android && !params.has('n')) {
+    var tried = false;
+    try { tried = sessionStorage.getItem('brick69-c') === code; sessionStorage.setItem('brick69-c', code); } catch (e) { /* ignore */ }
+    if (!tried) {
+      params.set('n', '1');
+      var back = location.origin + location.pathname + '?' + params.toString();
+      setTimeout(function () { location.href = intent(back); }, 400);
+    }
+  }
+
+  var btn = $('copy');
+  function done() { btn.textContent = t.copied; btn.className = 'btn btn-copy ok'; setTimeout(function () { btn.textContent = t.copy; btn.className = 'btn btn-copy'; }, 2000); }
+  function selectCode() { var r = document.createRange(); r.selectNodeContents($('code')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); return s; }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(code).then(done, function () { selectCode(); });
+    } else {
+      selectCode();
+      try { if (document.execCommand('copy')) done(); } catch (e) { /* the code stays selected */ }
+    }
+  });
+})();
+</script>
+</body>
+</html>
