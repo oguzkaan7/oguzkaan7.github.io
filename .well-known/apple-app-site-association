@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["C6J7B4B6XK.com.cglstudio.brick69"],
+        "components": [ { "/": "/brick69/c/*", "comment": "BRICK69 meydan okuma" } ]
+      }
+    ]
+  }
+}

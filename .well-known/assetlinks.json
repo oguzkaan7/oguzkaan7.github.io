@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cglstudio.brick69",
+      "sha256_cert_fingerprints": [
+        "6B:31:CD:72:5C:FD:31:74:71:9B:F3:8A:C0:08:A5:59:4D:B3:E7:4C:BE:F3:0A:9A:06:A9:B8:F5:A1:BE:90:D1",
+        "01:33:B1:CB:6F:AE:8A:B6:03:CA:4B:37:8B:C4:9D:C2:4E:AA:32:36:09:2E:16:C7:8A:11:DE:CB:18:9B:9E:81",
+        "09:A4:DA:40:37:D0:60:38:62:EA:E8:14:6B:E5:39:00:35:91:00:9A:26:3B:75:14:25:E7:65:3C:03:A8:1B:0C"
+      ]
+    }
+  }
+]
