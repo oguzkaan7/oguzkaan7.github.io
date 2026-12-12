@@ -147,6 +147,7 @@
     try { gitti = !!sessionStorage.getItem(anahtar); sessionStorage.setItem(anahtar, '1'); } catch (e) { /* kapalıysa bir kez dener */ }
     if (gitti) return;
     durum.textContent = M.aciliyor;
+    if (window.cglYonlendirme) window.cglYonlendirme(cihaz, o[cihaz]);
     location.replace(adres(o, cihaz));
   }
 
