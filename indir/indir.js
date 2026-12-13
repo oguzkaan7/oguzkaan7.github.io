@@ -70,7 +70,11 @@
   var dil = /^tr/i.test(navigator.language || '') ? 'tr' : 'en';
   var M = METIN[dil];
 
-  // Ziyaretin nereden geldiği yalnız Google Play bağlantısına eklenir; Play Console'da kaynağa göre indirme görünür.
+  // Ziyaretin nereden geldiği mağaza bağlantısına eklenir, kaynağa göre indirme görünsün diye:
+  // - Google Play: referrer içinde utm_source. Play Console'da ve oyunun Analytics'inde ("ilk kaynak") görünür.
+  // - App Store: kampanya bağlantısı (pt = Apple'ın sağlayıcı kodu, ct = kaynak). App Store Connect → Analytics → Kampanyalar
+  //   ve "App Downloads Detailed" raporunun Campaign sütunu. Apple az sayıları gizler (gizlilik eşiği).
+  var APPLE_SAGLAYICI = '129617089';
   function kaynak() {
     var k = sorgu.get('utm_source') || '';
     if (/^[a-z0-9_-]{1,30}$/i.test(k)) return k.toLowerCase();
@@ -80,7 +84,8 @@
   }
 
   function adres(o, magaza) {
-    if (magaza === 'ios') return 'https://apps.apple.com/app/id' + o.ios;
+    if (magaza === 'ios') return 'https://apps.apple.com/app/id' + o.ios +
+      '?pt=' + APPLE_SAGLAYICI + '&ct=' + encodeURIComponent(kaynak()) + '&mt=8';
     return 'https://play.google.com/store/apps/details?id=' + o.android +
       '&referrer=' + encodeURIComponent('utm_source=' + kaynak() + '&utm_medium=link');
   }
