@@ -83,11 +83,19 @@
     return 'cglstudio';
   }
 
+  // Sosyal medya gönderisinin kodu (utm_campaign, ör. 261218-bt) da taşınır: App Store'da ct = "<kaynak>.<kod>"
+  // (Apple en çok 40 karakter kabul eder; sığmazsa yalnız kaynak), Google Play'de utm_campaign.
+  function gonderi() {
+    var g = sorgu.get('utm_campaign') || '';
+    return /^\d{6}-[a-z0-9][a-z0-9-]{0,30}$/.test(g) ? g : '';
+  }
+
   function adres(o, magaza) {
+    var k = kaynak(), g = gonderi();
     if (magaza === 'ios') return 'https://apps.apple.com/app/id' + o.ios +
-      '?pt=' + APPLE_SAGLAYICI + '&ct=' + encodeURIComponent(kaynak()) + '&mt=8';
+      '?pt=' + APPLE_SAGLAYICI + '&ct=' + encodeURIComponent(g && (k + '.' + g).length <= 40 ? k + '.' + g : k) + '&mt=8';
     return 'https://play.google.com/store/apps/details?id=' + o.android +
-      '&referrer=' + encodeURIComponent('utm_source=' + kaynak() + '&utm_medium=link');
+      '&referrer=' + encodeURIComponent('utm_source=' + k + '&utm_medium=link' + (g ? '&utm_campaign=' + g : ''));
   }
 
   function ad(o) { return dil === 'tr' && o.adTr ? o.adTr : o.ad; }

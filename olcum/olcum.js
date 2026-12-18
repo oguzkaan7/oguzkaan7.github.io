@@ -26,6 +26,12 @@
     try { return d.referrer ? new URL(d.referrer).hostname : ''; } catch (e) { return ''; }
   }
 
+  // Sosyal medya gönderisinin kodu (bağlantıdaki utm_campaign, ör. 261218-bt): panel sonucu gönderi gönderi gösterir.
+  function gonderi() {
+    var g = new URLSearchParams(location.search).get('utm_campaign') || '';
+    return /^\d{6}-[a-z0-9][a-z0-9-]{0,30}$/.test(g) ? g : '';
+  }
+
   function saatDilimi() {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; }
   }
@@ -36,7 +42,7 @@
     degisti = false;
     n.sendBeacon(ADRES, JSON.stringify({
       i: kimlik, p: location.pathname, s: saniye, y: derin, h: insan ? 1 : 0, b: bolumler, o: olaylar,
-      k: kaynak(), z: saatDilimi(), l: (n.language || '').slice(0, 2), c: cihaz
+      k: kaynak(), g: gonderi(), z: saatDilimi(), l: (n.language || '').slice(0, 2), c: cihaz
     }));
   }
 
