@@ -31,12 +31,12 @@
     'exovoid': {
       ad: 'EXOVOID', renk: '#4DE2FF', resim: 'exovoid',
       en: 'Mine the asteroid belt. Jump into the void.', tr: 'Asteroit kuşağını kaz, boşluğa atla.',
-      ios: '6833925496', android: ''
+      ios: '6833925496', android: 'com.cglstudio.exovoid'
     },
     'tribe-to-tanks': {
       ad: 'Tribe to Tanks', renk: '#FFB25C', resim: 'tribe-to-tanks',
       en: 'From stone-age tribes to tanks.', tr: 'Taş devrinden tanklara.',
-      ios: '6839585677', android: ''
+      ios: '6839585677', android: 'com.tribetotanks.game'
     }
   };
 
