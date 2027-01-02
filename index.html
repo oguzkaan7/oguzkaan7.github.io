@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CGL Studio · Mobile tycoon, strategy and arcade games</title>
-<meta name="description" content="CGL Studio is an independent mobile game studio from Türkiye. Builder Tycoon, Organization: Shadow Rule, BRICK69, EXOVOID and Tribe to Tanks are out now on Google Play and the App Store, and Rivalry Inc. on Google Play; Dino Sorting and Whisker Cove are on the way.">
+<meta name="description" content="CGL Studio is an independent mobile game studio from Türkiye. Builder Tycoon, Organization: Shadow Rule, BRICK69, EXOVOID and Tribe to Tanks are out now on Google Play and the App Store, and Rivalry Inc. on Google Play; Dino Sorting, Whisker Cove and Final Arc are on the way.">
 <link rel="canonical" href="https://cglstudio.com/">
 <meta name="theme-color" content="#07090F">
 <meta name="color-scheme" content="dark">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CGL Studio">
 <meta property="og:title" content="CGL Studio · Small studio. Big empires.">
-<meta property="og:description" content="Mobile games from Türkiye. Builder Tycoon, Organization: Shadow Rule, BRICK69, EXOVOID and Tribe to Tanks are out now on Google Play and the App Store, Rivalry Inc. on Google Play. Dino Sorting and Whisker Cove are on the way.">
+<meta property="og:description" content="Mobile games from Türkiye. Builder Tycoon, Organization: Shadow Rule, BRICK69, EXOVOID and Tribe to Tanks are out now on Google Play and the App Store, Rivalry Inc. on Google Play. Dino Sorting, Whisker Cove and Final Arc are on the way.">
 <meta property="og:url" content="https://cglstudio.com/">
 <meta property="og:image" content="https://cglstudio.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -185,6 +185,11 @@
   .game--whisker::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(520px 360px at 100% 100%, rgba(255,176,120,.08), transparent 70%); }
   .game--whisker .tagline { color: #FFB078; }
   .game--whisker .feats li::before { background: #2F7FD6; }
+  /* Final Arc: gold and crimson, as in the game's logo and store pictures */
+  .game--arc { --glow: rgba(200,48,64,.18); }
+  .game--arc::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(520px 360px at 0% 100%, rgba(224,168,60,.10), transparent 70%); }
+  .game--arc .tagline { color: #E0A83C; }
+  .game--arc .feats li::before { background: #D84355; }
 
   /* Studio */
   .studio { padding: clamp(40px, 6vw, 72px) 0; }
@@ -303,7 +308,7 @@
         <div class="phone phone-back"><img src="img/rivalry-inc/1-rakipler.webp" alt="" width="540" height="960"></div>
         <div class="phone phone-front"><img src="img/builder-tycoon/1-santiye.webp" alt="" width="540" height="960"></div>
         <div class="chip chip-live"><span class="pulse"></span>6 games out now</div>
-        <div class="chip chip-soon"><b>+2</b>&nbsp;games on the way</div>
+        <div class="chip chip-soon"><b>+3</b>&nbsp;games on the way</div>
       </div>
     </div>
   </section>
@@ -315,7 +320,7 @@
           <p class="eyebrow">Our games</p>
           <h2 class="section-title">Build. Grow. Rule.</h2>
         </div>
-        <p class="section-sub">Six out now, two more on the way.</p>
+        <p class="section-sub">Six out now, three more on the way.</p>
       </div>
 
       <article class="game" id="builder-tycoon">
@@ -626,6 +631,39 @@
           </div>
         </div>
       </article>
+
+      <article class="game game--flip game--arc" id="final-arc">
+        <div class="media">
+          <img class="feature" src="img/finalarc/feature.webp" width="1024" height="500" loading="lazy" alt="Final Arc: an arrow flies over two clashing armies toward the enemy general">
+          <div class="shots">
+            <a href="img/finalarc/1-ok.webp"><img src="img/finalarc/1-ok.webp" width="540" height="960" loading="lazy" alt="Steer the arrow in flight over the battlefield"></a>
+            <a href="img/finalarc/2-savaslar.webp"><img src="img/finalarc/2-savaslar.webp" width="540" height="960" loading="lazy" alt="100 battles in 10 chapters: a windmill, a ship, a siege tower and more"></a>
+            <a href="img/finalarc/3-gol.webp"><img src="img/finalarc/3-gol.webp" width="540" height="960" loading="lazy" alt="Break the ice beneath the enemy on a frozen lake"></a>
+            <a href="img/finalarc/4-kale.webp"><img src="img/finalarc/4-kale.webp" width="540" height="960" loading="lazy" alt="Build your castle: market, blacksmith, tailor and great hall"></a>
+          </div>
+        </div>
+        <div class="body">
+          <div class="game-head">
+            <img class="icon" src="img/finalarc/icon.webp" width="76" height="76" alt="">
+            <div>
+              <div class="badges"><span class="badge badge-soon">Coming soon</span><span class="badge">iOS</span><span class="badge">Archery action</span></div>
+              <h3>Final Arc</h3>
+              <p class="tagline">Steer every arrow in flight.</p>
+            </div>
+          </div>
+          <p>Two armies clash on the plain below and the enemy general hides behind the crowd. Draw, release, then tilt your phone to turn the arrow in the air: around shields, over barricades, all the way to your target.</p>
+          <ul class="feats">
+            <li><b>100 battles, 10 chapters</b>More than 75 different missions, a Hard campaign and four-week seasons.</li>
+            <li><b>Six weapons, one rule</b>Bow, catapult, cannon, musket, sling and axe. You steer them all in flight.</li>
+            <li><b>Hunt and build</b>Four hunting grounds, and a castle that grows from a wooden fence to a great hall.</li>
+            <li><b>No blood, no energy timers</b>Ads only when you choose to watch one. Optional purchases and membership, 13 languages.</li>
+          </ul>
+          <div class="actions">
+            <span class="btn btn-off">App Store · coming soon</span>
+            <a class="text-link" href="finalarc/gizlilik.html">Privacy policy</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -682,6 +720,7 @@
         <a href="tribe-to-tanks/gizlilik.html">Tribe to Tanks privacy</a>
         <a href="dinosorting/gizlilik.html">Dino Sorting privacy</a>
         <a href="whiskercove/gizlilik.html">Whisker Cove privacy</a>
+        <a href="finalarc/gizlilik.html">Final Arc privacy</a>
       </nav>
     </div>
     <p class="legal">Google Play and the Google Play logo are trademarks of Google LLC. App Store is a service mark of Apple Inc.</p>
